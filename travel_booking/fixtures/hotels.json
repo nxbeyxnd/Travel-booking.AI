@@ -1,0 +1,15 @@
+[
+  {
+    "id": "demo-hotel-centro",
+    "name": "Demo Centro",
+    "city": "Rome",
+    "distance_to_center_km": 0.7,
+    "check_in": "2027-05-15",
+    "check_out": "2027-05-18",
+    "adults": 1,
+    "rooms": 1,
+    "total_price": "270.00",
+    "currency": "EUR",
+    "mandatory_fees_included": true
+  }
+]

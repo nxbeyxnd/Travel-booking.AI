@@ -1,0 +1,68 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Travel Booking — чат (локально)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/app.py",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Travel Booking — чат с учебной LLM",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/app.py",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": ["--llm"]
+    },
+    {
+      "name": "Travel Booking — локально",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "travel_booking",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": [
+        "--provider",
+        "fixture",
+        "--mermaid"
+      ]
+    },
+    {
+      "name": "Travel Booking — учебная LLM + демокаталог",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "travel_booking",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": [
+        "--provider",
+        "fixture",
+        "--llm",
+        "--trace"
+      ]
+    },
+    {
+      "name": "Travel Booking — Web Search + LLM",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "travel_booking",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "args": [
+        "--provider",
+        "web",
+        "--llm",
+        "--trace"
+      ]
+    }
+  ]
+}

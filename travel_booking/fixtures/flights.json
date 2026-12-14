@@ -1,0 +1,32 @@
+[
+  {
+    "id": "demo-flight-direct",
+    "origin": "BER",
+    "destination": "FCO",
+    "depart_on": "2027-05-15",
+    "return_on": "2027-05-18",
+    "adults": 1,
+    "currency": "EUR",
+    "mandatory_fees_included": true,
+    "arrival_at_destination": "2027-05-15T12:10:00+02:00",
+    "departure_from_destination": "2027-05-18T17:30:00+02:00",
+    "outbound_stops": 0,
+    "inbound_stops": 0,
+    "total_price": "210.00"
+  },
+  {
+    "id": "demo-flight-connection",
+    "origin": "BER",
+    "destination": "FCO",
+    "depart_on": "2027-05-15",
+    "return_on": "2027-05-18",
+    "adults": 1,
+    "currency": "EUR",
+    "mandatory_fees_included": true,
+    "arrival_at_destination": "2027-05-15T15:20:00+02:00",
+    "departure_from_destination": "2027-05-18T14:50:00+02:00",
+    "outbound_stops": 1,
+    "inbound_stops": 1,
+    "total_price": "170.00"
+  }
+]

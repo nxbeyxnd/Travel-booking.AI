@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "travel-booking"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.1,<2",
+    "tzdata",
+    "openai>=2,<4",
+    "pydantic>=2,<3",
+    "python-dotenv",
+    "httpx",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+ui = ["gradio>=6,<7"]
+tracing = ["langfuse>=5.3,<6"]
+
+[tool.setuptools.packages.find]
+include = ["travel_booking*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+travel_booking = ["fixtures/*.csv", "fixtures/*.json", "data/airports.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

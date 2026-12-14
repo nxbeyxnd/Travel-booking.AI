@@ -1,0 +1,171 @@
+[
+  {
+    "id": "complete_request",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс."
+    ],
+    "expected": {
+      "status": "recommendations",
+      "first_flight_id": "demo-flight-direct",
+      "first_hotel_id": "demo-hotel-centro",
+      "first_total_price": "480.00",
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "clarify_dates",
+    "turns": [
+      "Из Берлина в Рим, один взрослый, до 800 €.",
+      "15–18 мая 2027"
+    ],
+    "expected": {
+      "first_status": "clarification",
+      "missing_field": "dates",
+      "status": "recommendations",
+      "origin": "BER",
+      "destination": "FCO",
+      "adults": 1,
+      "budget": "800.00",
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "change_budget",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс.",
+      "А если бюджет 200 €?"
+    ],
+    "expected": {
+      "status": "over_budget",
+      "origin": "BER",
+      "destination": "FCO",
+      "depart_on": "2027-05-15",
+      "return_on": "2027-05-18",
+      "adults": 1,
+      "budget": "200.00",
+      "minimum_total_price": "440.00",
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "hotel_search_timeout",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс."
+    ],
+    "simulate": {
+      "search_hotels": "timeout"
+    },
+    "expected": {
+      "status": "partial",
+      "available_branch": "flights",
+      "failed_branch": "hotels",
+      "minimum_flight_price": "170.00",
+      "currency": "EUR"
+    }
+  },
+  {
+    "id": "change_route",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс.",
+      "Теперь в Париж"
+    ],
+    "expected": {
+      "destination": "CDG",
+      "status": "no_matches"
+    },
+    "simulate": {}
+  },
+  {
+    "id": "invalid_dates",
+    "turns": [
+      "Из Берлина в Рим 18–15 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс."
+    ],
+    "expected": {
+      "status": "clarification",
+      "missing_field": "dates"
+    },
+    "simulate": {}
+  },
+  {
+    "id": "two_adults",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Два взрослых, бюджет 800 €, желательно прямой рейс."
+    ],
+    "expected": {
+      "status": "recommendations",
+      "adults": 2,
+      "count": 3,
+      "first_total_price": "672.75"
+    },
+    "simulate": {}
+  },
+  {
+    "id": "strict_direct",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, только прямой рейс."
+    ],
+    "expected": {
+      "status": "recommendations",
+      "count": 1,
+      "first_flight_id": "demo-flight-direct"
+    },
+    "simulate": {}
+  },
+  {
+    "id": "mixed_currencies",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс."
+    ],
+    "expected": {
+      "status": "recommendations",
+      "count": 2,
+      "currency": "EUR",
+      "first_total_price": "453.00",
+      "minimum_total_price": "413.00"
+    },
+    "simulate": {
+      "search_hotels": "usd"
+    }
+  },
+  {
+    "id": "unknown_fees",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс."
+    ],
+    "expected": {
+      "status": "no_matches",
+      "count": 0
+    },
+    "simulate": {
+      "search_hotels": "fees"
+    }
+  },
+  {
+    "id": "empty_hotels",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс."
+    ],
+    "expected": {
+      "status": "no_matches",
+      "hotel_status": "ok"
+    },
+    "simulate": {
+      "search_hotels": "empty"
+    }
+  },
+  {
+    "id": "separate_threads",
+    "turns": [
+      "Из Берлина в Рим 15–18 мая 2027 года. Один взрослый, бюджет 800 €, желательно прямой рейс.",
+      "15–18 мая 2027"
+    ],
+    "expected": {
+      "first_status": "recommendations",
+      "status": "clarification",
+      "missing_field": "route"
+    },
+    "simulate": {
+      "new_session": true
+    }
+  }
+]
